@@ -66,7 +66,7 @@ const MANIFEST = [
   ['bionlife/colchoesespeciais.jpg', 720, 480, 'bionlife-linha-especiais'],
   ['bionlife/colchoesrelax.jpg', 720, 480, 'bionlife-linha-relax'],
   ['bionlife/colchoesvacuo.jpg', 720, 480, 'bionlife-linha-vacuo'],
-  ['bionlife/colchoesmagnetico02.jpg', 720, 480, 'bionlife-linha-magnetico'],
+  ['bionlife/colchoesmagnetico-azul.jpg', 720, 480, 'bionlife-linha-magnetico'],
 ];
 
 // Filtro opcional: `node scripts/optimize-images.mjs bionlife/` processa só os arquivos que contêm o texto.
