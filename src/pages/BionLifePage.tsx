@@ -279,6 +279,33 @@ function InfraredWaves() {
   );
 }
 
+// Bioquântica: um traço que começa rápido e agitado (alerta) e termina longo e calmo (descanso).
+const REST_WAVE_PATH = Array.from({ length: 481 }, (_, index) => {
+  const t = index / 480;
+  // A frequência e a altura caem ao longo do traço.
+  const phase = 2 * Math.PI * (13 * t - 5.2 * t * t);
+  const height = 12 + 62 * (1 - t) ** 1.4;
+  return `${index ? "L" : "M"}${(t * 1200).toFixed(1)} ${(90 - Math.sin(phase) * height).toFixed(1)}`;
+}).join(" ");
+
+const restChanges = [
+  { label: "Coração", alert: "Bate mais rápido", rest: "Desacelera" },
+  { label: "Respiração", alert: "Curta e rápida", rest: "Lenta e profunda" },
+  { label: "Músculos", alert: "Tensos", rest: "Relaxados" },
+];
+
+function RestWave() {
+  return (
+    <div className="bl-rest-wave" aria-hidden="true">
+      {["base", "pulse"].map((layer) => (
+        <svg className={`is-${layer}`} key={layer} viewBox="0 0 1200 180" preserveAspectRatio="none">
+          <path d={REST_WAVE_PATH} vectorEffect="non-scaling-stroke" />
+        </svg>
+      ))}
+    </div>
+  );
+}
+
 // Massagem: as fotos das quatro linhas se revezam, com troca suave.
 function LineSlideshow() {
   const [active, setActive] = useState(0);
@@ -735,19 +762,89 @@ export default function BionLifePage() {
           <InfraredWaves />
         </section>
 
-        <section id="quantica" className="bl-quantum bl-section" aria-labelledby="bl-quantum-title">
-          <div className="bl-quantum-inner">
-            <div className="bl-quantum-heading">
-              <h2 id="bl-quantum-title">Seu descanso <span>também é cuidado.</span></h2>
-              <p className="bl-quantum-note">O dia pede muito de você. A noite é o seu momento de receber cuidado.</p>
+        <section id="dor" className="bl-pain bl-section" aria-labelledby="bl-pain-title">
+          <img className="bl-pain-image" src="/images/bionlife-dor.webp" srcSet="/images/bionlife-dor-sm.webp 900w, /images/bionlife-dor.webp 1600w" sizes="(max-width: 767px) 100vw, 70vw" width={1600} height={1067} alt="Homem sentado no escuro, curvado, com as mãos no rosto" loading="lazy" decoding="async" />
+          <div className="bl-pain-copy">
+            <h2 id="bl-pain-title" className="bl-split">Quem dorme com dor acorda cansado.</h2>
+            <p>A dor que incomoda durante o dia continua ali quando você se deita. Ela faz você trocar de posição, acordar no meio da noite e levantar com o corpo pesado.</p>
+            <p>Depois vira um ciclo: a dor atrapalha o sono, e o sono ruim deixa o corpo mais sensível à dor.</p>
+          </div>
+          <dl className="bl-pain-data">
+            <div>
+              <dt>619 milhões</dt>
+              <dd>de pessoas viviam com dor lombar no mundo em 2020. É a maior causa de incapacidade do planeta. <small>Organização Mundial da Saúde</small></dd>
             </div>
-            <div className="bl-quantum-body">
-              <h3>Energia Bioquântica BionLife</h3>
-              <p className="bl-quantum-lead">A energia bioquântica integra as tecnologias de bem-estar da BionLife. Incorporada ao colchão, ela acompanha o momento em que você deixa o ritmo do dia para trás e dedica um tempo ao seu corpo.</p>
-              <p>O cuidado está na combinação: a superfície acolhe, as camadas sustentam e as tecnologias complementam a experiência de descanso.</p>
-              <p>Bioquântica, ionização, magnetismo, infravermelho e massagem se somam em diferentes configurações. Você escolhe os recursos e a sensação de conforto que quer ter ao deitar.</p>
+            <div>
+              <dt>31,7%</dt>
+              <dd>dos adultos nas capitais brasileiras têm algum sintoma de insônia. <small>Vigitel 2025, Ministério da Saúde</small></dd>
+            </div>
+          </dl>
+        </section>
+
+        <section id="coluna" className="bl-spine bl-section" aria-labelledby="bl-spine-title">
+          <div className="bl-spine-visual">
+            <img src="/images/bionlife-coluna.webp" srcSet="/images/bionlife-coluna-sm.webp 640w, /images/bionlife-coluna.webp 1100w" sizes="(max-width: 767px) 94vw, 46vw" width={1100} height={1193} alt="Ressonância da coluna lombar vista de lado, com a região entre as vértebras destacada" loading="lazy" decoding="async" />
+            <span className="bl-spine-glow" aria-hidden="true" />
+          </div>
+          <div className="bl-spine-copy">
+            <h2 id="bl-spine-title" className="bl-split">Sua coluna passa o dia inteiro sustentando você.</h2>
+            <p className="bl-spine-lead">Sentado, em pé, dirigindo, carregando peso. A noite é quando essa carga finalmente diminui.</p>
+            <p>Só que o peso do corpo não se divide por igual no colchão. Quando a superfície não acompanha as curvas, cada região sofre de um jeito:</p>
+            <dl className="bl-spine-points">
+              <div><dt>Cabeça e pescoço</dt><dd>Ficam desalinhados do resto da coluna.</dd></div>
+              <div><dt>Ombros e quadril</dt><dd>Recebem a pressão e começam a incomodar.</dd></div>
+              <div><dt>Lombar</dt><dd>Fica sem apoio, e os músculos seguem trabalhando para segurar o corpo.</dd></div>
+            </dl>
+            <p className="bl-spine-close">A região que mais precisava descansar é a que amanhece dolorida.</p>
+          </div>
+        </section>
+
+        <section id="quantica" className="bl-bioq bl-section" aria-labelledby="bl-bioq-title">
+          <img className="bl-bioq-image" src="/images/bionlife-neuronios.webp" srcSet="/images/bionlife-neuronios-sm.webp 900w, /images/bionlife-neuronios.webp 1800w" sizes="100vw" width={1800} height={1440} alt="Rede de neurônios vista ao microscópio, em verde" loading="lazy" decoding="async" />
+          <div className="bl-bioq-copy">
+            <h2 id="bl-bioq-title" className="bl-split">Energia Bioquântica BionLife</h2>
+            <p className="bl-bioq-lead">Seu corpo funciona com sinais elétricos. É assim que os neurônios avisam a dor, comandam os músculos e dizem quando é hora de relaxar.</p>
+            <p>A Energia Bioquântica parte dessa ideia: cuidar do ambiente em volta do corpo enquanto ele descansa. Para isso, reúne dentro do colchão minerais que liberam íons negativos e pastilhas que devolvem o seu calor em forma de infravermelho longo.</p>
+          </div>
+        </section>
+
+        <section id="por-que-faz-bem" className="bl-good bl-section" aria-labelledby="bl-good-title">
+          <div className="bl-good-copy">
+            <h2 id="bl-good-title" className="bl-split">Seu descanso <span className="bl-dim">também é cuidado.</span></h2>
+            <p className="bl-good-lead">O dia pede muito de você. A noite é o seu momento de receber cuidado, e cada parte do colchão tem um papel nisso.</p>
+            <dl className="bl-good-list">
+              <div><dt>Calor suave para a musculatura</dt><dd>O corpo aquece as pastilhas, e elas devolvem parte desse calor. A sensação de aquecimento ajuda os músculos a soltar a tensão do dia.</dd></div>
+              <div><dt>Íons negativos perto do corpo</dt><dd>Os minerais liberam íons no espaço onde você dorme e deixam o ambiente de descanso mais agradável.</dd></div>
+              <div><dt>Apoio onde a coluna precisa</dt><dd>As camadas de cima acolhem ombros e quadril. As de baixo sustentam a lombar.</dd></div>
+              <div><dt>Horas seguidas de contato</dt><dd>Uma massagem ou uma sessão de relaxamento dura minutos. O colchão acompanha você a noite inteira, sem mudar nada na sua rotina.</dd></div>
+            </dl>
+          </div>
+          <img className="bl-good-image" src="/images/bionlife-bioquantica.webp" srcSet="/images/bionlife-bioquantica-sm.webp 640w, /images/bionlife-bioquantica.webp 1080w" sizes="(max-width: 767px) 94vw, 44vw" width={1080} height={1440} alt="Colchão BionLife em um quarto claro, com luz suave" loading="lazy" decoding="async" />
+        </section>
+
+        <section id="bioquantica-descanso" className="bl-rest bl-section" aria-labelledby="bl-rest-title">
+          <div className="bl-rest-top">
+            <h2 id="bl-rest-title" className="bl-split">Do alerta ao descanso. <span className="bl-dim">O corpo muda de ritmo quando você para.</span></h2>
+            <div className="bl-rest-copy">
+              <p>Durante o dia, o sistema nervoso mantém você atento. Quando você se deita e relaxa, ele muda de função e o corpo começa a repor a energia que gastou.</p>
+              <p>A Energia Bioquântica BionLife foi pensada para essas horas. Ela fica dentro do colchão e acompanha o seu descanso do momento em que você se deita até a hora de levantar.</p>
             </div>
           </div>
+          <div className="bl-rest-scale">
+            <span>Modo alerta</span>
+            <span>Modo descanso</span>
+          </div>
+          <RestWave />
+          <dl className="bl-rest-changes">
+            {restChanges.map((change) => (
+              <div key={change.label}>
+                <dt>{change.label}</dt>
+                <dd><span className="bl-sr-only">Em alerta: </span>{change.alert}</dd>
+                <dd className="is-rest"><ArrowRight size={18} aria-hidden="true" /><span><span className="bl-sr-only">Em descanso: </span>{change.rest}</span></dd>
+              </div>
+            ))}
+          </dl>
+          <p className="bl-rest-close">Oito horas por noite são um terço do seu dia. É esse tempo que o seu colchão acompanha.</p>
         </section>
 
         <section id="massagem" className="bl-massage bl-section" aria-labelledby="bl-massage-title">
