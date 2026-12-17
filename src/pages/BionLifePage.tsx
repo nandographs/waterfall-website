@@ -819,7 +819,7 @@ export default function BionLifePage() {
               <div><dt>Horas seguidas de contato</dt><dd>Uma massagem ou uma sessão de relaxamento dura minutos. O colchão acompanha você a noite inteira, sem mudar nada na sua rotina.</dd></div>
             </dl>
           </div>
-          <img className="bl-good-image" src="/images/bionlife-bioquantica.webp" srcSet="/images/bionlife-bioquantica-sm.webp 640w, /images/bionlife-bioquantica.webp 1080w" sizes="(max-width: 767px) 94vw, 44vw" width={1080} height={1440} alt="Colchão BionLife em um quarto claro, com luz suave" loading="lazy" decoding="async" />
+          <img className="bl-good-image" src="/images/bionlife-magnetico-quarto.webp" srcSet="/images/bionlife-magnetico-quarto-sm.webp 640w, /images/bionlife-magnetico-quarto.webp 1080w" sizes="(max-width: 767px) 94vw, 44vw" width={1080} height={1440} alt="Colchão BionLife Magnético azul em um quarto claro, com luz suave" loading="lazy" decoding="async" />
         </section>
 
         <section id="bioquantica-descanso" className="bl-rest bl-section" aria-labelledby="bl-rest-title">
