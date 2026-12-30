@@ -1,4 +1,4 @@
-import { CheckCircle2, ChevronRight, Clock, Lock, Minus, Plus, XCircle } from "lucide-react";
+import { CheckCircle2, ChevronRight, Clock, Minus, Plus, XCircle } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type React from "react";
 import { clearCart, lineKey, setQty, useCart } from "@/lib/cart";
@@ -305,10 +305,6 @@ export default function CarrinhoPage() {
             <button type="submit" form="checkout" disabled={busy} className="btn-action mt-6 min-h-12 w-full text-base">
               {busy ? "Aguarde…" : "Ir para o pagamento"}
             </button>
-            <p className="t-caption mt-4 flex items-start gap-2 text-pewter">
-              <Lock size={14} className="mt-px shrink-0" aria-hidden="true" />
-              Você conclui o pagamento no ambiente do Asaas, com Pix, cartão ou boleto.
-            </p>
             <a href={WHATSAPP_DIRECT_URL} target="_blank" rel="noopener noreferrer" className="link-arrow mt-6 text-[0.9375rem] text-link">
               Dúvidas? Fale com um consultor
               <ChevronRight size={16} aria-hidden="true" />
